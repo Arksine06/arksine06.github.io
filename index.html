@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Mathematical notes by Arksine on sumset growth and the Erdős–Straus problem, with Lean proofs and reproducible computations.">
+<title>Arksine — Research Notes</title>
+<script>
+try {
+  const theme = localStorage.getItem('arksine-theme');
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+} catch {}
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg:light-dark(#fff,#111113);
+  --ink:light-dark(#1d1d1f,#f5f5f7);
+  --copy:light-dark(#414147,#d4d4d9);
+  --muted:light-dark(#63636b,#ababaf);
+  --line:light-dark(#dddde2,#39393f);
+  --soft:light-dark(#f5f5f7,#1f1f23);
+  --blue:light-dark(#0066cc,#69b6ff);
+  --violet:light-dark(#8651cf,#c095ff);
+  --button:light-dark(#0069d6,#0872de);
+  --seg:light-dark(#e8e9ef,#35353e);
+  --selected:light-dark(#fff,#565662);
+  --figure:light-dark(#f1f6ff,#161d2b);
+  --grid:light-dark(#88a5e02c,#8caef22b);
+  --node:light-dark(#fff,#21283d);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Arial,sans-serif;
+  --math:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;
+  --bar:64px;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 26px);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.57 var(--sans);letter-spacing:-.014em;margin:0;-webkit-font-smoothing:antialiased}
+.frame{width:min(1136px,89%);margin-inline:auto}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit;letter-spacing:inherit;accent-color:var(--blue);cursor:pointer}
+button{background:none;border:none;padding:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{font-weight:650;line-height:1.13;letter-spacing:-.037em;text-wrap:balance}
+p{text-wrap:pretty}
+svg{display:block}
+.icon{width:1.12em;height:1.12em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.icon.arrow{width:.93em;height:.93em;stroke-width:1.95}
+.skip{position:fixed;top:-100px;z-index:10;left:1rem;padding:8px 14px;background:var(--bg)}
+.skip:focus{top:8px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:saturate(170%) blur(20px);backdrop-filter:saturate(170%) blur(20px);border-bottom:1px solid var(--line)}
+.bar,.brand,.topnav,.tools,.action,.primary,.textlink,.topics,.seg,.reading,.metadata,.metric,.anchor,.row,.foot{display:flex;align-items:center}
+.bar{height:var(--bar);gap:32px}
+.brand{color:var(--ink);font-size:22px;font-weight:660;letter-spacing:-.04em;gap:9px;white-space:nowrap}
+.brand small{font-size:16px;font-weight:450;letter-spacing:-.018em;line-height:1.2;color:var(--muted);border-left:1px solid var(--line);margin-left:8px;padding-left:17px}
+.brand:hover,.primary:hover,.anchor:hover{text-decoration:none}
+.mark{width:33px;height:33px}
+.topnav{gap:31px;margin-left:auto;height:100%}
+.topnav a,.tools a{font-size:14px;color:var(--copy);white-space:nowrap}
+.topnav a{height:100%;display:flex;align-items:center;position:relative}
+.topnav a[aria-current],.topnav a:hover,.tools a:hover{color:var(--blue);text-decoration:none}
+.topnav a[aria-current]:after{content:'';position:absolute;width:100%;height:2px;background:currentColor;bottom:-1px}
+.tools{gap:17px}
+.tools:before{content:'';width:1px;height:16px;background:var(--line);margin-right:9px}
+.tools a,.action a,.reading a{display:inline-flex;align-items:center;gap:5px}
+.round{display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
+.round:hover{background:var(--soft)}
+.round .icon{width:20px;height:20px}
+#menu{display:none}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:5.5%;padding-block:clamp(42px,5vw,70px);align-items:center}
+.topics{gap:9px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--blue)}
+.topics .icon{width:21px;height:21px}
+h1{font-size:clamp(42px,4.65vw,61px);font-weight:630;letter-spacing:-.046em;line-height:1.08;margin:20px 0 22px}
+.lead{font-size:clamp(18px,1.51vw,20.5px);line-height:1.51;letter-spacing:-.021em;color:var(--copy);max-width:25.2em}
+.action{font-size:16px;gap:25px;margin:28px 0 19px;flex-wrap:wrap}
+.action .primary{background:var(--button);color:white;font-weight:500;border-radius:999px;padding:10px 21px;gap:9px}
+.primary:hover{background:#0877e6}
+.textlink{font-weight:500}
+.metadata{flex-wrap:wrap;gap:10px;color:var(--muted);font-size:14px}
+.metadata i{width:3px;height:3px;background:currentColor;border-radius:50%;opacity:.72}
+.illustration{min-width:0;position:relative;border-radius:24px;overflow:hidden;background:var(--figure);isolation:isolate;box-shadow:inset 0 0 0 1px var(--grid)}
+.canvas{position:relative;background:radial-gradient(ellipse at 83% 90%,#a178ff25,transparent 59%),radial-gradient(ellipse at 15% 8%,#76c6ff33,transparent 65%);padding:12px 10px 0}
+.canvas:before{position:absolute;content:'';inset:0;pointer-events:none;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-position:center;background-size:27px 27px;mask-image:radial-gradient(ellipse,#000 30%,transparent 92%)}
+#model{position:relative;width:100%;max-height:329px;overflow:visible}
+#model text{font:italic 23px var(--math);text-anchor:middle;fill:var(--ink)}
+#model .weight{font:600 18px var(--sans);fill:var(--blue)}
+#model .triple{fill:var(--violet)}
+#model .point{fill:var(--node);stroke:var(--grid)}
+#model .small{font-size:14px;font-style:normal}
+.figbody{background:color-mix(in srgb,var(--bg) 48%,transparent);border-top:1px solid var(--grid);padding:15px 22px 17px}
+.row{justify-content:space-between;gap:14px}
+.seg{background:var(--seg);padding:3px;border-radius:11px}
+.seg button{font-size:14px;line-height:1.3;font-weight:550;padding:8px 16px;min-width:94px;border-radius:8px;transition:background .15s ease}
+.seg button[aria-pressed=true]{background:var(--selected);box-shadow:0 1px 5px #0002,0 .5px 1px #0001}
+.metric{gap:12px}
+.metric span{font-size:13px;color:var(--muted)}
+#value{font-variant-numeric:tabular-nums;font-size:29px;font-weight:650;letter-spacing:-.05em;line-height:1.15}
+#legend{color:var(--muted);font-size:14px;line-height:1.5;margin-top:9px}
+#legend b{font-weight:600;color:var(--blue)}
+#legend .violet{color:var(--violet)}
+.doc{display:grid;grid-template-columns:22% minmax(0,1fr);gap:6%;border-top:1px solid var(--line);padding:52px 0 76px}
+aside{align-self:start;position:sticky;top:calc(var(--bar) + 38px);font-size:15px}
+aside strong{font-weight:620;display:block;margin:2px 0 14px}
+.anchor{color:var(--muted);border-left:2px solid var(--line);line-height:1.3;padding:9px 0 9px 17px}
+.anchor[aria-current]{border-color:var(--blue);color:var(--blue);font-weight:600}
+.anchor:hover{color:var(--blue)}
+article{min-width:0;max-width:785px}
+article>section+section{margin-top:52px;border-top:1px solid var(--line);padding-top:44px;scroll-margin-top:-22px}
+h2{font-size:clamp(28px,2.62vw,35px);margin-bottom:18px}
+h3{font-size:21px;letter-spacing:-.024em}
+article p{color:var(--copy);margin:13px 0;max-width:72ch}
+article p strong{font-weight:600;color:var(--ink)}
+var{font:italic 1.08em var(--math);letter-spacing:0;margin-inline-end:.065em}
+.notation{font-family:var(--math);letter-spacing:.01em;white-space:nowrap}
+sup,sub{font-size:.74em;line-height:0}
+.formula{font:22px/1.48 var(--math);text-align:center;border-radius:15px;margin:22px 0;padding:20px 16px;background:var(--soft);display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 18px}
+.formula math{font-size:1.1em;font-family:math,"Cambria Math"}
+.formula span{display:inline-block}
+.reading{flex-wrap:wrap;font-size:15px;gap:10px 24px;margin-top:18px}
+.reading a:after{content:"↗";font-size:.88em;font-family:var(--sans)}
+.lab{margin:24px 0;background:var(--soft);border-radius:18px;padding:24px 26px}
+.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.lab h3{font-size:19px}
+.lab p,.fine{font-size:15px;color:var(--muted);line-height:1.5}
+.lab label{font-size:15px;font-weight:550;display:block;margin-bottom:7px}
+.lab select{width:100%;background:var(--bg);padding:10px 9px;border:1px solid var(--line);border-radius:9px;font-size:16px}
+.lab input{display:block;width:100%;margin:0;height:44px}
+.lab output{font-variant-numeric:tabular-nums}
+.lab .stat{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-top:13px;color:var(--muted);font-size:15px}
+.lab output{color:var(--ink);font-weight:560}
+.lab .focus{border-top:1px solid var(--line);padding-top:13px;margin-top:12px}
+.lab .focus output{font-size:23px;line-height:1.1;letter-spacing:-.035em;color:var(--blue)}
+.lab .fine{margin-bottom:0}
+.entries{margin-top:23px}
+.entry{border-top:1px solid var(--line)}
+.entry:last-child{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;list-style:none;cursor:pointer;gap:20px;padding:20px 0;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary .icon{width:20px;height:20px;color:var(--blue);transition:transform .2s}
+summary:hover .title{color:var(--blue)}
+.entry[open] .icon{transform:rotate(180deg)}
+.title{display:block;font-size:19px;font-weight:610;line-height:1.4;letter-spacing:-.024em}
+.kind{display:block;font-size:14px;color:var(--muted);margin-top:5px}
+.detail{padding-bottom:24px}
+.detail p:first-child{margin-top:0}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{background:var(--soft);padding:14px 18px;border-radius:12px;white-space:pre-wrap;margin-block:20px}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:22px 0}
+.refs>div{border-left:2px solid var(--line);padding-left:17px}
+.refs dt{font-weight:600;margin-bottom:5px}
+.refs dd{font-size:15px;display:flex;flex-direction:column;gap:4px}
+footer{background:var(--soft);font-size:14px;color:var(--muted)}
+.foot{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:24px 0}
+.foot a{white-space:nowrap}
+@media(min-width:1450px){.frame{width:1180px}.hero{gap:6%}#model{max-height:355px}}
+@media(max-width:1170px){
+ .frame{width:91%}.hero{gap:4%}.seg button{padding-inline:12px;min-width:80px}.metric{gap:7px}
+ .figbody{padding-inline:16px}.metric span{max-width:46px;line-height:1.2}.bar{gap:25px}.doc{gap:4%}
+}
+@media(max-width:960px){
+ .brand small{display:none}
+ .hero{gap:3%;grid-template-columns:1fr 1fr}h1{font-size:clamp(34px,4.66vw,46px)}.lead{font-size:17px}.bar{gap:20px}.topnav{gap:21px}
+ .seg button{min-width:0;padding:8px 11px}.figbody{padding:13px}.metric{gap:4px}#value{font-size:25px}
+ .doc{display:block;max-width:760px;padding:39px 0 58px}aside{display:none}.action{gap:18px}
+}
+@media(max-width:790px){
+ .frame{width:min(88%,630px)}.hero{display:block;padding:36px 0 38px}.hero .lead{max-width:100%;font-size:18px}
+ h1{font-size:clamp(36px,7.95vw,53px);margin:16px 0 17px}.action{margin:22px 0 15px}
+ .illustration{margin-top:30px}.metadata{font-size:13px}.figbody{padding:14px 18px}
+ .bar{gap:14px}.brand{font-size:20px}.topnav{gap:14px}.topnav a,.tools a{font-size:13px}
+ .tools:before{display:none}.tools{gap:8px}.seg button{min-width:85px}.metric span{max-width:none}
+ .doc{max-width:min(88%,630px)}
+}
+@media(max-width:765px){
+ :root{--bar:56px}.brand{font-size:21px}.tools{margin-left:auto}.round{width:38px;height:40px}.tools a{font-size:14px}.tools{gap:3px}.tools a{padding-right:7px}
+ #menu{display:grid}.topnav{display:none;position:absolute;top:var(--bar);inset-inline:0;background:var(--bg);padding:10px 6% 19px;height:auto;border-bottom:1px solid var(--line);box-shadow:0 10px 20px #0000000a}
+ .topnav.open{display:block}.topnav a{font-size:16px;min-height:44px}.topnav a[aria-current]:after{display:none}
+ #menu[aria-expanded=true] .icon{transform:rotate(180deg)}
+ .labgrid,.refs{grid-template-columns:1fr;gap:24px}.lab{padding:20px}.lab select{max-width:100%}
+ .formula{font-size:20px}.formula math{font-size:clamp(14px,4.05vw,22px)}
+}
+@media(max-width:510px){
+ .figbody{padding:13px 14px}.seg button{padding:8px 10px;min-width:0;font-size:13px}
+ .metric{flex-direction:column;align-items:end;gap:2px}.metric span{font-size:12px}.row{gap:7px}
+ #legend{font-size:13px}.canvas{padding:7px 0 0}.action{font-size:15px}.hero .lead{font-size:17px}
+ .doc{padding-top:34px}article>section+section{margin-top:35px;padding-top:32px;scroll-margin-top:-12px}
+ .topics{font-size:14px}article{font-size:16px}.formula{padding:16px 7px}.title{font-size:18px}.action .primary{padding-inline:18px}
+ #model .weight{font-size:21px}#model text{font-size:25px}
+}
+@media(max-width:375px){
+ .frame{width:90%}.doc{max-width:90%}.mark{width:28px}.tools{gap:0}.brand{gap:5px}.bar{gap:6px}
+ .metadata{gap:6px;font-size:12px}h1{font-size:9.1vw}.action{gap:12px;font-size:14px}.action .primary{padding-inline:12px;gap:5px}
+ .seg button{font-size:12px;padding:9px 7px}.figbody{padding:10px}.row{gap:5px}#value{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+ :root{color-scheme:light!important}header,aside,.seg,footer,.skip{display:none}.doc,.hero{display:block}.frame,article{width:100%;max-width:100%}
+ .illustration{max-width:430px;margin:22px auto}.lab,.formula,.illustration,summary{break-inside:avoid}
+}
+</style>
+</head>
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.3A8.8 8.8 0 0 1 9.7 4 8.2 8.2 0 1 0 20 14.3Z"/></symbol>
+  </defs>
+</svg>
+<a href="#featured" class="skip">Skip to content</a>
+<header>
+  <div class="frame bar">
+    <a class="brand" href="#top" aria-label="Arksine research notes home">
+      <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+        <defs><linearGradient id="brandBlue" x1=".1" y1=".9" x2=".9" y2=".1"><stop stop-color="#008de6"/><stop offset="1" stop-color="#6559ea"/></linearGradient></defs>
+        <g fill="none" stroke="url(#brandBlue)" stroke-width="2.1"><ellipse cx="18" cy="18" rx="7.35" ry="16"/><ellipse cx="18" cy="18" rx="7.35" ry="16" transform="rotate(60 18 18)"/><ellipse cx="18" cy="18" rx="7.35" ry="16" transform="rotate(120 18 18)"/></g>
+        <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+      </svg>Arksine<small>Research Notes</small>
+    </a>
+    <nav id="nav" class="topnav" aria-label="Main">
+      <a href="#featured" aria-current="location">Overview</a>
+      <a href="#catalogue">Sumsets</a>
+      <a href="#erdos">Erdős–Straus</a>
+      <a href="#review">Verification</a>
+    </nav>
+    <div class="tools">
+      <a href="https://github.com/Arksine06" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+      <button type="button" id="theme" class="round" aria-label="Switch to dark mode"><svg class="icon" aria-hidden="true"><use id="appearance" href="#moon"/></svg></button>
+      <button type="button" class="round" id="menu" aria-expanded="false" aria-label="Site navigation" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="frame hero" id="featured" aria-labelledby="title">
+  <div class="intro">
+    <div class="topics"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>Additive combinatorics</div>
+    <h1 id="title">A fractional cover<br>bound for sumsets</h1>
+    <p class="lead">We prove Conjecture 3.8 of Madiman, Marcus and Tetali. In our four-summand example, a fractional cover improves the best grouped-layer bound from 148.81 to 133.93.</p>
+    <div class="action">
+      <a class="primary" href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/note.pdf" target="_blank" rel="noopener noreferrer">Read the paper<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="textlink" href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/lean/README.md" target="_blank" rel="noopener noreferrer">View Lean proofs<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+    <div class="metadata"><time datetime="2026-12-19">December 19, 2026</time><i></i>5 pages<i></i>v1.0.0</div>
+  </div>
+  <figure class="illustration" aria-label="Compare covers of four summands">
+    <div class="canvas">
+      <svg id="model" viewBox="0 0 464 326" role="img" aria-labelledby="alt">
+        <title id="alt">Three pairs containing B₁ each have weight one third. The other three sets together have weight two thirds.</title>
+        <defs>
+          <linearGradient id="ring" x1="0" y1=".9" x2=".95" y2=".1">
+            <stop stop-color="#5575f8"/><stop offset=".48" stop-color="#a062f7"/><stop offset="1" stop-color="#be70eb"/>
+          </linearGradient>
+          <linearGradient id="ray" x1=".2" y1="1" x2=".8" y2="0">
+            <stop stop-color="#315bec"/><stop offset=".52" stop-color="#078def"/><stop offset="1" stop-color="#02b9e1"/>
+          </linearGradient>
+          <radialGradient id="area"><stop stop-color="#80e8ff" stop-opacity=".07"/><stop offset=".85" stop-color="#12aaff" stop-opacity=".29"/><stop offset="1" stop-color="#2476f9" stop-opacity=".14"/></radialGradient>
+          <filter id="shade" x="-70%" y="-70%" width="240%" height="260%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1b298a" flood-opacity=".21"/></filter>
+          <g id="petal">
+            <ellipse cx="232" cy="103" rx="46" ry="93" fill="url(#area)" stroke="url(#ray)" stroke-width="1.6"/>
+            <g id="curves" fill="none" stroke="url(#ray)"></g>
+          </g>
+        </defs>
+        <g stroke="var(--grid)" fill="none" stroke-width="1">
+          <path d="M232 4v318M50 163h364M232 43 128.08 223h207.84Z" stroke-dasharray="4 4"/>
+          <circle cx="232" cy="163" r="74"/><circle cx="232" cy="163" r="150"/>
+        </g>
+        <g id="bundles">
+          <circle cx="232" cy="163" r="120" stroke="url(#ring)" stroke-width="50" stroke-opacity=".13" fill="none"/>
+          <g id="circles" fill="none" stroke="url(#ring)"></g>
+          <use href="#petal"/><use href="#petal" transform="rotate(120 232 163)"/><use href="#petal" transform="rotate(240 232 163)"/>
+          <g fill="none" stroke-width="1.15" stroke-linejoin="round">
+            <path d="M151 76 126 50H73" stroke="var(--violet)"/>
+            <path d="M268 82 300 50H391M176 216 136 256H73M288 216 328 256H391" stroke="var(--blue)"/>
+          </g>
+          <g fill="var(--blue)"><circle cx="268" cy="82" r="2.7"/><circle cx="176" cy="216" r="2.7"/><circle cx="288" cy="216" r="2.7"/></g>
+          <circle cx="151" cy="76" r="2.7" fill="var(--violet)"/>
+          <text class="weight triple" x="51" y="56">⅔</text><text class="weight" x="413" y="56">⅓</text>
+          <text class="weight" x="51" y="262">⅓</text><text class="weight" x="413" y="262">⅓</text>
+        </g>
+        <g id="whole" style="display:none">
+          <circle cx="232" cy="163" r="149" fill="url(#area)" stroke="url(#ray)" stroke-width="2"/>
+          <circle cx="232" cy="163" r="154" fill="none" stroke="url(#ray)" stroke-opacity=".35"/>
+          <path d="M337 58H392" stroke="var(--blue)" fill="none"/><circle cx="337" cy="58" r="2.7" fill="var(--blue)"/>
+          <text class="weight" x="413" y="64">1</text>
+        </g>
+        <g class="point" filter="url(#shade)">
+          <circle cx="232" cy="163" r="22"/><circle cx="232" cy="43" r="22"/>
+          <circle cx="128.08" cy="223" r="22"/><circle cx="335.92" cy="223" r="22"/>
+        </g>
+        <g><text x="231" y="170">B<tspan class="small" dy="4">1</tspan></text><text x="231" y="50">B<tspan class="small" dy="4">2</tspan></text>
+        <text x="127.08" y="230">B<tspan class="small" dy="4">3</tspan></text><text x="334.92" y="230">B<tspan class="small" dy="4">4</tspan></text></g>
+      </svg>
+    </div>
+    <figcaption class="figbody">
+      <div class="row">
+        <div class="seg" role="group" aria-label="Cover type">
+          <button id="frac" aria-pressed="true">Fractional</button>
+          <button id="group" aria-pressed="false">Grouped</button>
+        </div>
+        <div class="metric" aria-live="polite"><span>Upper bound</span><output id="value">133.93</output></div>
+      </div>
+      <p id="legend"><span id="blocks"><b>Pairs 12, 13, 14</b> each carry ⅓. <b class="violet">Triple 234</b> carries ⅔.</span><span id="all" hidden>The full block <b>1234</b> has weight 1.</span></p>
+    </figcaption>
+  </figure>
+</section>
+<div class="frame doc" id="catalogue">
+  <aside>
+    <nav id="onpage" aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#mmt" class="anchor" aria-current="location">Sumset inequality</a>
+      <a href="#lab" class="anchor">Comparing bounds</a>
+      <a href="#erdos" class="anchor">Erdős–Straus</a>
+      <a href="#review" class="anchor">Verification and citation</a>
+    </nav>
+  </aside>
+  <article>
+    <section id="mmt">
+      <h2>The sumset inequality</h2>
+      <p>How much can a set grow when we add several other sets to it? A fractional cover lets us use information about smaller sums, even when their groups of summands overlap.</p>
+      <p>Let <var>A</var> and <var>B</var>₁, …, <var>B</var>ₖ be finite nonempty subsets of an abelian group. Write <span class="notation"><var>K</var> = {1, …, <var>k</var>}</span> and <span class="notation"><var>B</var><sub>I</sub> = ∑<sub>i ∈ I</sub> <var>B</var><sub>i</sub></span>. Assign a nonnegative weight λ<sub>I</sub> to each nonempty block <span class="notation"><var>I</var> ⊆ <var>K</var></span> so that <span class="notation">∑<sub>I ∋ i</sub> λ<sub>I</sub> ≥ 1</span> for every index <var>i</var>. Then</p>
+      <div class="formula">
+        <math display="block" aria-label="The minimum over nonempty subsets T of A of the size of T plus B sub K divided by the size of T is at most the product over nonempty blocks I of the ratio of the size of A plus B sub I to the size of A, raised to lambda sub I.">
+          <munder><mo>min</mo><mrow><mo>∅</mo><mo>≠</mo><mi>T</mi><mo>⊆</mo><mi>A</mi></mrow></munder>
+          <mfrac><mrow><mo>|</mo><mi>T</mi><mo>+</mo><msub><mi>B</mi><mi>K</mi></msub><mo>|</mo></mrow><mrow><mo>|</mo><mi>T</mi><mo>|</mo></mrow></mfrac>
+          <mo>≤</mo>
+          <munder><mo>∏</mo><mrow><mo>∅</mo><mo>≠</mo><mi>I</mi><mo>⊆</mo><mi>K</mi></mrow></munder>
+          <msup><mrow><mo>(</mo><mfrac><mrow><mo>|</mo><mi>A</mi><mo>+</mo><msub><mi>B</mi><mi>I</mi></msub><mo>|</mo></mrow><mrow><mo>|</mo><mi>A</mi><mo>|</mo></mrow></mfrac><mo>)</mo></mrow><msub><mi>λ</mi><mi>I</mi></msub></msup>
+        </math>
+      </div>
+      <p>The minimum on the left ranges over subsets of <var>A</var>. Every factor on the right uses <strong>all of <var>A</var></strong>. A capacitated matching keeps the starting point uniform on <var>A</var>, so we can apply an <a href="https://github.com/1337isnot1337/solved-conjectures/blob/992f96bdf2eb95abe811874b520ef8d03a323e9c/results/bulinski-rectangular-density/ROWS.md#L50-L72" target="_blank" rel="noopener noreferrer">entropy estimate by OpenAI Codex and Cinna Davis</a>. The note also gives a proof of that estimate.</p>
+      <div class="reading">
+        <a href="https://arxiv.org/pdf/0901.0055v3#page=17" target="_blank" rel="noopener noreferrer">Original conjecture</a>
+        <a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/lean/README.md" target="_blank" rel="noopener noreferrer">Lean statements</a>
+        <a href="https://hexagonmath.org/2612.05979v1" target="_blank" rel="noopener noreferrer">Related proof by Jacob Sussman</a>
+      </div>
+    </section>
+    <section id="lab">
+      <h2>Comparing the bounds</h2>
+      <p>Fix the starting set <var>A</var>. Partition the summands into disjoint groups, form all unions of a fixed number of groups, then apply the complete-layer inequality once. With up to three summands, the best choice matches the optimal fractional cover.</p>
+      <p><strong>Four summands allow a gap.</strong> In our example, the 15 partitions give 37 choices of layer. The best upper bound is 148.81. The unique optimal fractional cover gives 133.93. The actual minimum growth is 5.</p>
+      <div class="lab">
+        <div class="labgrid">
+          <div>
+            <h3>Grouped layers</h3>
+            <p>For 12 | 34, the first layer uses the pairs 12 and 34. The second uses their union.</p>
+            <label for="partition">Partition and layer</label>
+            <select id="partition"></select>
+            <div class="stat"><span>Blocks</span><output id="union" for="partition"></output></div>
+            <div class="stat focus"><span>Selected bound</span><output id="selected" for="partition" aria-live="polite"></output></div>
+          </div>
+          <div>
+            <h3>Cartesian powers</h3>
+            <p>Take <var>d</var> copies of each set. Both optimal bounds rise to the power <var>d</var>, so their ratio grows without limit.</p>
+            <label for="power">Number of copies</label>
+            <input type="range" id="power" min="1" max="50" value="1">
+            <div class="stat"><span>Exponent</span><output id="degree" for="power"></output></div>
+            <div class="stat focus"><span>Grouped / fractional</span><output id="outcome" for="power"></output></div>
+          </div>
+        </div>
+        <p class="fine">The ratio compares the two optimal bounds across all choices. The partition selector changes only the grouped layer calculation.</p>
+      </div>
+      <p>The comparison excludes changing the starting set or iterating other inequalities. Lean checks Theorem 1 and all three parts of Proposition 2, including the unbounded ratio.</p>
+      <div class="reading">
+        <a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/verify.py" target="_blank" rel="noopener noreferrer">Exact computations in Python</a>
+        <a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/lean/MMT/Four.lean" target="_blank" rel="noopener noreferrer">Four-summand proof in Lean</a>
+      </div>
+    </section>
+    <section id="erdos">
+      <h2>The Erdős–Straus problem</h2>
+      <p>Can we write 4/<var>n</var> as the sum of three unit fractions with strictly increasing positive denominators for every integer <var>n</var> &gt; 2? <strong>The question remains open in this work.</strong> The notes below study how to count solutions, find witnesses and test a search procedure.</p>
+      <div class="entries">
+        <details class="entry" id="type-ii">
+          <summary><span><span class="title">Counting strict Type II decompositions</span><span class="kind">Number theory · Written proof and selected Lean results</span></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+          <div class="detail">
+            <p>For a prime <var>p</var>, a Type II solution has exactly two denominators divisible by <var>p</var>. When <var>p</var> = 1009, the triples (253, 88792, 2042216) and (253, 92828, 1021108) share their first denominator. Counting first denominators would miss a solution.</p>
+            <div class="formula"><span>4/p = 1/x + 1/(pw) + 1/(pz)</span><span>0 &lt; x &lt; pw &lt; pz, &nbsp;p ∤ x</span></div>
+            <p>Imposing strict order on a classical divisor parametrization gives a bijection. If <var>p</var> modulo 840 belongs to {1, 121, 169, 289, 361, 529}, every such triple satisfies 11<var>x</var> ≤ 3<var>p</var> + 9. Lean checks the bijection and the bound for a given triple. The note derives a finite divisor sum for the count, which may be zero.</p>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/papers/type-ii.md" target="_blank" rel="noopener noreferrer">Proof</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/lean/README.md" target="_blank" rel="noopener noreferrer">Lean statements</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/REFERENCES.md" target="_blank" rel="noopener noreferrer">Earlier work</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/computations/type_ii.py" target="_blank" rel="noopener noreferrer">Enumeration code</a></div>
+          </div>
+        </details>
+        <details class="entry" id="witness">
+          <summary><span><span class="title">Short continued fractions and witness heights</span><span class="kind">Number theory · Written proof and selected Lean results</span></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+          <div class="detail">
+            <p>A small Type II modulus can coexist with arbitrarily large witness heights. For any prime <var>T</var> &gt; 23 with <var>T</var> ≡ 7 (mod 8), infinitely many primes <var>p</var> ≡ 1 (mod 840) have least quadratic nonresidue and least Type II modulus both equal to 23. Both short witness heights equal <var>T</var>.</p>
+            <div class="formula"><span>h(p) = Q<sub>II</sub>(p) = 23</span><span>J(p) = Q<sub>3</sub>(p) = T</span></div>
+            <p>Every prime in this construction has a solution. The written proof establishes the separation, and Lean verifies its final integer contradiction. A separate Lean proof converts a short witness into an ordered solution.</p>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/papers/short-witnesses.md" target="_blank" rel="noopener noreferrer">Proof</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/STATUS.md" target="_blank" rel="noopener noreferrer">Verification scope</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/data/cf-rational-height-625.csv" target="_blank" rel="noopener noreferrer">625 examples</a></div>
+          </div>
+        </details>
+        <details class="entry" id="prime">
+          <summary><span><span class="title">How a search misses every solution for a 794-digit prime</span><span class="kind">Finite computation · Python verifier</span></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+          <div class="detail">
+            <p>A specific revision of a published program tests one million candidates without finding a solution. We certify the input’s primality and verify <strong>at least 284 distinct solutions</strong> outside the search window.</p>
+            <p>Extending the range of the second denominator gives 282 solutions across 44 first denominators already tried. Two more solutions lie beyond the original range of first denominators. These 182 Type I and 102 Type II triples give a lower bound on the count. The test concerns this search procedure alone.</p>
+            <p>Run the verifier from the research repository root with Python 3.12.</p>
+            <pre><code>python -B computations/prime_window.py</code></pre>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/computations/prime-window.md" target="_blank" rel="noopener noreferrer">Construction and sources</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/computations/prime_window.py" target="_blank" rel="noopener noreferrer">Verifier</a></div>
+          </div>
+        </details>
+      </div>
+      <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/FRONTIER.md" target="_blank" rel="noopener noreferrer">Open questions</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/STATUS.md" target="_blank" rel="noopener noreferrer">Evidence and scope</a></div>
+    </section>
+    <section id="review">
+      <h2>Verification and citation</h2>
+      <p>Links to our proofs and code point to fixed revisions. Each Lean guide lists the statements checked. The Erdős–Straus research notes and their Lean companion cover the same project.</p>
+      <dl class="refs">
+        <div><dt>Fractional covers</dt>
+          <dd><a href="https://github.com/Arksine06/mmt-fractional-cover/tree/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858" target="_blank" rel="noopener noreferrer">Repository at 10b84ed</a>
+          <a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/lean/README.md" target="_blank" rel="noopener noreferrer">Lean proof guide</a><a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
+        </div>
+        <div><dt>Erdős–Straus</dt>
+          <dd><a href="https://github.com/Arksine06/erdos-straus/tree/v0.2.0" target="_blank" rel="noopener noreferrer">Research notes v0.2.0</a>
+          <a href="https://github.com/Arksine06/erdos-straus-lean/tree/v0.2.0" target="_blank" rel="noopener noreferrer">Lean companion v0.2.0</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.2.0/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
+        </div>
+      </dl>
+      <p class="fine">Arksine used OpenAI Codex for research, writing and verification. These notes have not undergone formal peer review. We make no claim of priority. Please cite the note and revision you use, along with the original sources for earlier results.</p>
+    </section>
+  </article>
+</div>
+</main>
+<footer><div class="frame foot"><span>Arksine · Updated December 26, 2026</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+function darkMode(){
+  return root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
+}
+function showTheme(){
+  const target = darkMode() ? 'light' : 'dark';
+  $('theme').setAttribute('aria-label','Switch to ' + target + ' mode');
+  $('theme').title = $('theme').getAttribute('aria-label');
+  $('appearance').setAttribute('href', darkMode() ? '#sun' : '#moon');
+}
+$('theme').addEventListener('click',()=>{
+  root.dataset.theme = darkMode() ? 'light' : 'dark';
+  try {localStorage.setItem('arksine-theme',root.dataset.theme)} catch {}
+  showTheme();
+});
+systemTheme.addEventListener('change',showTheme);
+showTheme();
+
+function menu(open){
+  $('menu').setAttribute('aria-expanded',String(open));
+  $('nav').classList.toggle('open',open);
+}
+$('menu').onclick=()=>menu(!$('nav').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('#menu')) menu(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('nav').classList.contains('open')){ menu(false); $('menu').focus() }
+});
+document.addEventListener('focusin',e=>{if(!e.target.closest('header')) menu(false)});
+const indices = ['#nav','#onpage'].map(selector=>Array.from(document.querySelectorAll(selector+' a')));
+function highlight(){
+  const threshold = document.querySelector('header').offsetHeight + 85;
+  const atEnd = window.scrollY + window.innerHeight >= root.scrollHeight-2;
+  for(const links of indices){
+    const current = atEnd ? links.at(-1) : links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=threshold).at(-1)||links[0];
+    for(const a of links){
+      if(a===current) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+}
+function jump(){
+  const section=$(location.hash.slice(1));
+  if(section?.matches('details')){section.open=true;section.scrollIntoView({block:'start'})}
+  highlight();
+}
+window.addEventListener('scroll',highlight,{passive:true});
+window.addEventListener('resize',()=>{menu(false);highlight()});
+window.addEventListener('hashchange',jump);
+for(const detail of document.querySelectorAll('.entry'))detail.addEventListener('toggle',highlight);
+
+// The three ellipses pair the central summand with each outer summand.
+// The annulus covers only the three outer summands.
+function draw(parent,tag,attributes){
+  const item=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attributes)) item.setAttribute(key,value);
+  $(parent).append(item);
+}
+for(let i=0;i<=16;i++){
+  draw('circles','circle',{cx:232,cy:163,r:95+i*50/16,'stroke-width':i%16===0?1.65:1.05,opacity:i%16===0?1:.64});
+}
+for(let i=0;i<12;i++){
+  draw('curves','ellipse',{cx:232,cy:103,rx:17+i*29/12,ry:78+i*15/12,'stroke-width':i===0?1.7:1.05,opacity:i===0?.95:.7});
+}
+const t=625/63, G=15*t, F=t*(5*t)**(2/3);
+const originalAlt=$('alt').textContent;
+function diagram(fractional){
+  $('frac').setAttribute('aria-pressed',String(fractional));
+  $('group').setAttribute('aria-pressed',String(!fractional));
+  $('whole').style.display=fractional?'none':'';
+  $('bundles').style.display=fractional?'':'none';
+  $('blocks').hidden=!fractional;
+  $('all').hidden=fractional;
+  $('value').textContent=(fractional?F:G).toFixed(2);
+  $('alt').textContent=fractional?originalAlt:'All four summands share one block with weight one.';
+}
+$('frac').onclick=()=>diagram(true);
+$('group').onclick=()=>diagram(false);
+// The same two finite factors as in verify.py give the cost of each nonempty block.
+function cost(s) {
+  const rank=Math.min(2,s.length-Number(s.includes('1')));
+  return 5*(25+5*5**rank)*(625+5*5**s.length)/(30*630);
+}
+function partitions(s){
+  if(!s)return [[]];
+  return partitions(s.slice(1)).flatMap(rest=>[[s[0],...rest],...rest.map((block,i)=>rest.map((b,j)=>j===i?s[0]+block:b))]);
+}
+function choose(a,k){
+  if(!k)return [[]];
+  if(k>a.length)return [];
+  return [...choose(a.slice(1),k-1).map(rest=>[a[0],...rest]),...choose(a.slice(1),k)];
+}
+const layers=[];
+for(const groups of partitions('1234')){
+  for(let k=1;k<=groups.length;k++){
+    const blocks=choose(groups,k).map(set=>set.join('').split('').sort().join(''));
+    const degree=blocks.filter(b=>b.includes('1')).length;
+    const bound=blocks.reduce((v,s)=>v*cost(s),1)**(1/degree);
+    layers.push({groups,k,blocks,bound});
+  }
+}
+let selectedIndex=layers.findIndex(r=>r.groups.join('|')==='12|34'&&r.k===1);
+function selectLayer(){
+  const layer=layers[selectedIndex];
+  $('union').textContent=layer.blocks.join(' · ');
+  $('selected').textContent=layer.bound.toFixed(2);
+}
+
+$('partition').replaceChildren(...layers.map(({groups,k},i)=>new Option(groups.join(' | ')+'  —  Layer '+k,i)));
+$('partition').value=String(selectedIndex);
+$('partition').onchange=()=>{selectedIndex=Number($('partition').value);selectLayer()};
+function ratio(){
+  const d=Number($('power').value);
+  $('degree').textContent='d = '+d;
+  $('outcome').textContent=((G/F)**d).toFixed(3)+'×';
+}
+$('power').oninput=ratio;
+selectLayer();ratio();jump();
+let openForPrint=[];
+window.addEventListener('beforeprint',()=>{
+  openForPrint=Array.from(document.querySelectorAll('details:not([open])'));
+  openForPrint.forEach(d=>d.open=true);
+});
+window.addEventListener('afterprint',()=>openForPrint.forEach(d=>d.open=false));
+</script>
+</body>
+</html>
