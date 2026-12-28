@@ -203,6 +203,43 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
  :root{color-scheme:light!important}header,aside,.seg,footer,.skip{display:none}.doc,.hero{display:block}.frame,article{width:100%;max-width:100%}
  .illustration{max-width:430px;margin:22px auto}.lab,.formula,.illustration,summary{break-inside:avoid}
 }
+
+.latest{border-top:1px solid var(--line);padding-block:42px}
+.latest-head{display:flex;align-items:baseline;gap:10px 28px;flex-wrap:wrap;justify-content:space-between;margin-bottom:26px}
+.latest h2{margin:0}
+.latest h3{font-size:clamp(20px,1.7vw,23px);line-height:1.24}
+.latest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4%}
+.latest-paper{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+.latest-paper p,.latest-notes p{font-size:16px;line-height:1.5;color:var(--copy);margin:10px 0 12px}
+.latest .reading{margin:0;gap:4px 18px}
+.latest a{min-height:32px}
+.latest-notes{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);align-items:center}
+.latest-notes p{color:var(--muted);font-size:15px}
+.latest-index{grid-column:span 2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6%}
+.latest-index li{min-width:0}
+.latest-index a{display:flex;align-items:center;gap:12px;justify-content:space-between;line-height:1.4;font-size:16px;padding-block:6px}
+@media(min-width:961px) and (max-width:1079px){.brand small{display:none}}
+@media(min-width:766px) and (max-width:870px){.bar{gap:12px}.topnav{gap:14px}.tools{gap:8px}.tools:before{display:none}.topnav a{font-size:13px}}
+@media(min-width:766px) and (max-width:790px){.bar{width:91%;gap:10px}.topnav{gap:12px}}
+@media(max-width:960px){
+ .latest{max-width:760px;padding-block:36px}
+ .latest-grid{display:block}
+ .latest-paper{grid-template-columns:34% 1fr;grid-template-rows:auto auto;column-gap:5%}
+ .latest-paper+.latest-paper{border-top:1px solid var(--line);margin-top:16px;padding-top:20px}
+ .latest-paper h3{grid-row:span 2}
+ .latest-paper p{margin:0 0 8px}
+ .latest-index{margin:12px 0 0;gap:6px 5%}
+}
+@media(max-width:660px){
+ .latest{padding-block:32px}
+ .latest-head{margin-bottom:22px}
+ .latest-paper{display:block}
+ .latest-paper p{margin:9px 0}
+ .latest a{min-height:40px}
+ .latest-index{grid-template-columns:1fr;gap:2px}
+ .latest-notes{margin-top:16px;padding-top:20px}
+}
+@media print{.latest-grid,.latest-paper{display:block}.latest-paper,.latest-notes{margin-top:16px;break-inside:avoid}}
 </style>
 </head>
 <body id="top">
@@ -227,6 +264,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
     </a>
     <nav id="nav" class="topnav" aria-label="Main">
       <a href="#featured" aria-current="location">Overview</a>
+      <a href="#recent">Recent</a>
       <a href="#catalogue">Sumsets</a>
       <a href="#unit-fractions">Unit fractions</a>
       <a href="#erdos">Erdős–Straus</a>
@@ -311,6 +349,39 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
       <p id="legend"><span id="blocks"><b>Pairs 12, 13, 14</b> each carry ⅓. <b class="violet">Triple 234</b> carries ⅔.</span><span id="all" hidden>The full block <b>1234</b> has weight 1.</span></p>
     </figcaption>
   </figure>
+</section>
+<section class="frame latest" id="recent" aria-labelledby="recent-title">
+  <div class="latest-head">
+    <h2 id="recent-title">Recent papers and notes</h2>
+    <p class="fine">AI agents developed the arguments and wrote the manuscripts and Lean proofs.</p>
+  </div>
+  <div class="latest-grid">
+    <div class="latest-paper">
+      <h3>A parity law for Lev’s covering threshold</h3>
+      <p>One progression must give both expansion and covering. For zero-sum-free sequences of length <var>n</var> and fixed integer <var>C</var> ≥ 2, the subsum cutoff is within a constant of <var>Cn</var> for odd <var>C</var> and <span class="notation"><var>Cn</var> − <var>C</var>√(2<var>n</var>)</span> for even <var>C</var>.</p>
+      <div class="reading"><a href="https://github.com/Arksine06/lev-covering-threshold/blob/aa0c85259725510c302a73f8999b23468accece2/output/pdf/lev-covering-threshold.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for A parity law for Lev’s covering threshold">PDF</a><a href="https://github.com/Arksine06/lev-covering-threshold/blob/aa0c85259725510c302a73f8999b23468accece2/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for A parity law for Lev’s covering threshold">Lean guide</a><a href="https://github.com/Arksine06/lev-covering-threshold/tree/aa0c85259725510c302a73f8999b23468accece2" target="_blank" rel="noopener noreferrer" aria-label="Repository for A parity law for Lev’s covering threshold">Repository</a></div>
+    </div>
+    <div class="latest-paper">
+      <h3>Exceptional primes for three unit fractions</h3>
+      <p>For every sufficiently large numerator <var>k</var>, we find an interval <span class="notation">(<var>X</var>, 2<var>X</var>]</span> in which at least 99% of primes <var>p</var> give fractions <var>k</var>/<var>p</var> that cannot be written as sums of three positive unit fractions. Any fixed proportion below one works.</p>
+      <div class="reading"><a href="https://github.com/Arksine06/exceptional-primes/blob/7528470fdf3d8c627037c49be017d91f5f1e7264/output/pdf/exceptional-primes.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for Exceptional primes for three unit fractions">PDF</a><a href="https://github.com/Arksine06/exceptional-primes/blob/7528470fdf3d8c627037c49be017d91f5f1e7264/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for Exceptional primes for three unit fractions">Lean guide</a><a href="https://github.com/Arksine06/exceptional-primes/tree/7528470fdf3d8c627037c49be017d91f5f1e7264" target="_blank" rel="noopener noreferrer" aria-label="Repository for Exceptional primes for three unit fractions">Repository</a></div>
+    </div>
+    <div class="latest-paper">
+      <h3>Equality in the restricted sumset bound</h3>
+      <p>In a finite abelian group, we classify all equality cases when the bound lies strictly below the least prime divisor of the group order. The list includes the known exceptional patterns modulo 11 and 17.</p>
+      <div class="reading"><a href="https://github.com/Arksine06/restricted-sumsets/blob/10633b0538255ebf640b5df2c7a0393db273dce3/output/pdf/restricted-sumsets.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for Equality in the restricted sumset bound">PDF</a><a href="https://github.com/Arksine06/restricted-sumsets/blob/10633b0538255ebf640b5df2c7a0393db273dce3/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for Equality in the restricted sumset bound">Lean guide</a><a href="https://github.com/Arksine06/restricted-sumsets/tree/10633b0538255ebf640b5df2c7a0393db273dce3" target="_blank" rel="noopener noreferrer" aria-label="Repository for Equality in the restricted sumset bound">Repository</a></div>
+    </div>
+  </div>
+  <div class="latest-grid latest-notes">
+    <div>
+      <h3>Four research notes</h3>
+      <p>The guide identifies the hypotheses behind each result, including the analytic input for growing search ranges.</p>
+      <div class="reading"><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for the four notes">Lean guide</a><a href="https://github.com/Arksine06/math-research-notes/tree/d42ffb5053d335b98188a65218cac37d7e0a2aed" target="_blank" rel="noopener noreferrer" aria-label="Repository for the four notes">Repository</a></div>
+    </div>
+    <ul class="latest-index">
+      <li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/signed-sums.md" target="_blank" rel="noopener noreferrer">Small subsum sets in noncyclic groups<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li><li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/joint-search.md" target="_blank" rel="noopener noreferrer">Three searches can miss the same prime<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li><li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/rational-descent.md" target="_blank" rel="noopener noreferrer">A projection test over the rationals<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li><li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/one-place.md" target="_blank" rel="noopener noreferrer">Changing a first row at one prime<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li>
+    </ul>
+  </div>
 </section>
 <div class="frame doc" id="catalogue">
   <aside>
