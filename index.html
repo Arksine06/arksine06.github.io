@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Mathematical notes by Arksine on sumset growth and the Erdős–Straus problem, with Lean proofs and reproducible computations.">
+<meta name="description" content="Mathematical notes by Arksine on sumset growth, unit fractions in Erdős problem 301 and the Erdős–Straus problem, with Lean proofs and reproducible computations.">
 <title>Arksine — Research Notes</title>
 <script>
 try {
@@ -150,7 +150,7 @@ summary:hover .title{color:var(--blue)}
 .detail p:first-child{margin-top:0}
 code{font:14px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 pre{background:var(--soft);padding:14px 18px;border-radius:12px;white-space:pre-wrap;margin-block:20px}
-.refs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:22px 0}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:22px 0}
 .refs>div{border-left:2px solid var(--line);padding-left:17px}
 .refs dt{font-weight:600;margin-bottom:5px}
 .refs dd{font-size:15px;display:flex;flex-direction:column;gap:4px}
@@ -160,11 +160,11 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
 @media(min-width:1450px){.frame{width:1180px}.hero{gap:6%}#model{max-height:355px}}
 @media(max-width:1170px){
  .frame{width:91%}.hero{gap:4%}.seg button{padding-inline:12px;min-width:80px}.metric{gap:7px}
- .figbody{padding-inline:16px}.metric span{max-width:46px;line-height:1.2}.bar{gap:25px}.doc{gap:4%}
+ .figbody{padding-inline:16px}.metric span{max-width:46px;line-height:1.2}.bar{gap:25px}.topnav{gap:20px}.doc{gap:4%}
 }
 @media(max-width:960px){
  .brand small{display:none}
- .hero{gap:3%;grid-template-columns:1fr 1fr}h1{font-size:clamp(34px,4.66vw,46px)}.lead{font-size:17px}.bar{gap:20px}.topnav{gap:21px}
+ .hero{gap:3%;grid-template-columns:1fr 1fr}h1{font-size:clamp(34px,4.66vw,46px)}.lead{font-size:17px}.bar{gap:18px}.topnav{gap:17px}
  .seg button{min-width:0;padding:8px 11px}.figbody{padding:13px}.metric{gap:4px}#value{font-size:25px}
  .doc{display:block;max-width:760px;padding:39px 0 58px}aside{display:none}.action{gap:18px}
 }
@@ -183,6 +183,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
  #menu[aria-expanded=true] .icon{transform:rotate(180deg)}
  .labgrid,.refs{grid-template-columns:1fr;gap:24px}.lab{padding:20px}.lab select{max-width:100%}
  .formula{font-size:20px}.formula math{font-size:clamp(14px,4.05vw,22px)}
+ #unit-fractions math{font-size:clamp(18px,5.2vw,22px)}
 }
 @media(max-width:510px){
  .figbody{padding:13px 14px}.seg button{padding:8px 10px;min-width:0;font-size:13px}
@@ -227,6 +228,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
     <nav id="nav" class="topnav" aria-label="Main">
       <a href="#featured" aria-current="location">Overview</a>
       <a href="#catalogue">Sumsets</a>
+      <a href="#unit-fractions">Unit fractions</a>
       <a href="#erdos">Erdős–Straus</a>
       <a href="#review">Verification</a>
     </nav>
@@ -316,6 +318,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
       <strong>On this page</strong>
       <a href="#mmt" class="anchor" aria-current="location">Sumset inequality</a>
       <a href="#lab" class="anchor">Comparing bounds</a>
+      <a href="#unit-fractions" class="anchor">Unit fractions</a>
       <a href="#erdos" class="anchor">Erdős–Straus</a>
       <a href="#review" class="anchor">Verification and citation</a>
     </nav>
@@ -370,6 +373,24 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
       <div class="reading">
         <a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/verify.py" target="_blank" rel="noopener noreferrer">Exact computations in Python</a>
         <a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/lean/MMT/Four.lean" target="_blank" rel="noopener noreferrer">Four-summand proof in Lean</a>
+      </div>
+    </section>
+    <section id="unit-fractions">
+      <h2>How many unit fractions can we keep?</h2>
+      <p>Choose a set of integers from 1 to <var>N</var>. No member’s reciprocal may equal the sum of the reciprocals of two or more distinct members. In <a href="https://www.erdosproblems.com/301" target="_blank" rel="noopener noreferrer">Erdős problem 301</a>, <span class="notation"><var>f</var>(<var>N</var>)</span> is the largest possible size of such a set.</p>
+      <p>Assuming the <a href="https://github.com/1337isnot1337/solved-conjectures/blob/43c68bf241d34a130975e3b04fb53048053a3d6a/results/erdos-301-density/transfer/sampling.md#L7-L28" target="_blank" rel="noopener noreferrer">four-position case of the sampling lemma</a> by OpenAI Codex and <a href="https://itsdavis.com/" target="_blank" rel="noopener noreferrer">Cinna Davis</a>, the note gives the upper bound</p>
+      <div class="formula">
+        <math display="block" aria-label="The limit superior of f of N divided by N as N tends to infinity is less than 0.649517.">
+          <munder><mo>lim sup</mo><mrow><mi>N</mi><mo>→</mo><mo>∞</mo></mrow></munder>
+          <mfrac><mrow><mi>f</mi><mo>(</mo><mi>N</mi><mo>)</mo></mrow><mi>N</mi></mfrac>
+          <mo>&lt;</mo><mn>0.649517</mn>
+        </math>
+      </div>
+      <p><strong>The number of terms matters.</strong> Start with <span class="notation">1/6 = 1/10 + 1/15</span>. Replacing 1/10 by <span class="notation">1/14 + 1/35</span> gives a forbidden sum of three terms, even if we left 10 out of the set. The proof uses this substitution principle while keeping all denominators distinct. Whether <span class="notation"><var>f</var>(<var>N</var>)/<var>N</var></span> converges remains open here.</p>
+      <p class="fine">Two separate Python programs check the rational certificate using only the standard library. Lean checks the discrete substitution step. The sampling and limit arguments remain on paper.</p>
+      <div class="reading">
+        <a href="https://github.com/Arksine06/erdos-301/blob/v0.1.0/proof.md" target="_blank" rel="noopener noreferrer">Read the proof</a>
+        <a href="https://github.com/Arksine06/erdos-301/tree/v0.1.0/certificate" target="_blank" rel="noopener noreferrer">Certificate and checks</a>
       </div>
     </section>
     <section id="erdos">
@@ -441,6 +462,11 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
           <dd><a href="https://github.com/Arksine06/mmt-fractional-cover/tree/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858" target="_blank" rel="noopener noreferrer">Repository at 10b84ed</a>
           <a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/lean/README.md" target="_blank" rel="noopener noreferrer">Lean proof guide</a><a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
         </div>
+        <div><dt>Unit fractions</dt>
+          <dd><a href="https://github.com/Arksine06/erdos-301/tree/v0.1.0" target="_blank" rel="noopener noreferrer">Erdős 301 v0.1.0</a>
+          <a href="https://github.com/Arksine06/erdos-301/tree/v0.1.0/lean" target="_blank" rel="noopener noreferrer">Lean substitution proof</a>
+          <a href="https://github.com/Arksine06/erdos-301/blob/v0.1.0/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
+        </div>
         <div><dt>Erdős–Straus</dt>
           <dd><a href="https://github.com/Arksine06/erdos-straus/tree/v0.3.0" target="_blank" rel="noopener noreferrer">Research notes v0.3.0</a>
           <a href="https://github.com/Arksine06/erdos-straus-lean/tree/v0.3.0" target="_blank" rel="noopener noreferrer">Lean companion v0.3.0</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.3.0/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
@@ -451,7 +477,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
   </article>
 </div>
 </main>
-<footer><div class="frame foot"><span>Arksine · Updated December 27, 2026</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="frame foot"><span>Arksine · Updated December 28, 2026</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
