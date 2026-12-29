@@ -469,23 +469,23 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
       <p>Can we write 4/<var>n</var> as the sum of three unit fractions with strictly increasing positive denominators for every integer <var>n</var> &gt; 2? <strong>The question remains open in this work.</strong> These notes study how to count solutions, find witnesses and explain why searches can fail.</p>
       <div class="entries">
         <details class="entry" id="many-rows">
-          <summary><span><span class="title">How many first denominators work for the same prime?</span><span class="kind">Analytic number theory · Written proof</span></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+          <summary><span><span class="title">How many first denominators work for the same prime?</span><span class="kind">Analytic number theory · Paper proof with finite steps in Lean</span></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
           <div class="detail">
             <p>Fix a prime <var>p</var> ≡ 1 (mod 4) with <var>X</var> &lt; <var>p</var> ≤ 2<var>X</var>. We count different first denominators <var>x</var> that work for 4/<var>p</var>, even when several constructions produce the same one.</p>
             <div class="formula"><span><var>V</var> = log <var>X</var></span><span><var>H</var> = 4<var>x</var> − <var>p</var></span></div>
             <p>For sufficiently large <var>X</var>, all but O(<var>X</var> exp(−0.054 <var>V</var><sup>2/3</sup>)) such primes have at least 0.001 <var>V</var><sup>2/3</sup> different first denominators with <var>H</var> ≤ exp(1.5968 <var>V</var><sup>1/3</sup>). Each admits a pair with the spacing described below.</p>
-            <p>Two further bounds count first denominators that admit solutions with two multiples of <var>p</var>. The estimates allow individual exceptions. The proof is on paper.</p>
-            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/papers/many-rows.md" target="_blank" rel="noopener noreferrer">Three bounds and proof</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/REFERENCES.md" target="_blank" rel="noopener noreferrer">Prior work</a></div>
+            <p>Two further bounds count first denominators that admit solutions with two multiples of <var>p</var>. All three bounds allow individual exceptions. Lean checks a second moment, an interval estimate and a way to pair repeated hits. The asymptotic estimates remain on paper.</p>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/papers/many-rows.md" target="_blank" rel="noopener noreferrer">Three bounds and proof</a><a href="https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/MODULES.md#finite-estimates-for-many-rows" target="_blank" rel="noopener noreferrer">Finite estimates</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/REFERENCES.md" target="_blank" rel="noopener noreferrer">Prior work</a></div>
           </div>
         </details>
         <details class="entry" id="paired-solutions">
-          <summary><span><span class="title">A gap between two solutions with the same first denominator</span><span class="kind">Number theory · Lean equivalence and a written gap proof</span></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+          <summary><span><span class="title">A gap between two solutions with the same first denominator</span><span class="kind">Number theory · Bijection and gap theorem proved in Lean</span></span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
           <div class="detail">
             <p>Two decompositions of 4/73 start with 1/20. Their other denominators are (220, 4015) and (219, 4380). The differences are 1 and 365. Four times their product is exactly 73 × 20.</p>
             <div class="formula"><span>4 |Δ<var>y</var>| |Δ<var>z</var>| = <var>px</var></span></div>
-            <p>Fix a prime <var>p</var> and a first denominator <var>x</var> with 0 &lt; <var>H</var> = 4<var>x</var> − <var>p</var> &lt; <var>p</var>. Lean proves that such a pair exists exactly when some positive integer <var>w</var> makes 4<var>w</var> divide <var>x</var> and <var>H</var> divide 4<var>w</var> + 1. We recover the parameter of this known family from the pair. In the example, <var>w</var> = 365/73 = 5.</p>
-            <p>Now suppose <var>p</var> ≡ 1 (mod 24) and <var>H</var>² ≤ 2<var>p</var>. Take one solution with exactly one denominator divisible by <var>p</var> and one with exactly two, both starting at <var>x</var>. Four times the product of the absolute differences either equals <var>px</var> or exceeds 16<var>px</var>. Lean checks the final inequalities. The reduction to them is on paper.</p>
-            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/papers/paired-solutions.md" target="_blank" rel="noopener noreferrer">Proof and examples</a><a href="https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.0/ExactSpacing.lean" target="_blank" rel="noopener noreferrer">Lean equivalence</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/REFERENCES.md" target="_blank" rel="noopener noreferrer">Prior work</a></div>
+            <p>Fix a prime <var>p</var> and a first denominator <var>x</var> with 0 &lt; <var>H</var> = 4<var>x</var> − <var>p</var> &lt; <var>p</var>. Lean gives a bijection between these pairs and the positive integers <var>w</var> for which 4<var>w</var> divides <var>x</var> and <var>H</var> divides 4<var>w</var> + 1. We recover the parameter of this known family from the pair. In the example, <var>w</var> = 365/73 = 5.</p>
+            <p>Now suppose <var>p</var> ≡ 1 (mod 24) and <var>H</var>² ≤ 2<var>p</var>. Take one solution with exactly one denominator divisible by <var>p</var> and one with exactly two, both starting at <var>x</var>. Four times the product of the absolute differences either equals <var>px</var> or exceeds 16<var>px</var>. Lean proves this from the two original equations. Raising the allowed ratio from 1 to 16 picks up no additional pairs.</p>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/papers/paired-solutions.md" target="_blank" rel="noopener noreferrer">Proof and examples</a><a href="https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/PairBijection.lean" target="_blank" rel="noopener noreferrer">Bijection</a><a href="https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/MixedGap.lean" target="_blank" rel="noopener noreferrer">Gap theorem</a><a href="https://github.com/Arksine06/erdos-straus-lean/blob/v0.4.1/GapThreshold.lean" target="_blank" rel="noopener noreferrer">Thresholds</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/REFERENCES.md" target="_blank" rel="noopener noreferrer">Prior work</a></div>
           </div>
         </details>
         <details class="entry" id="row-obstructions">
@@ -494,7 +494,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
             <p>Can a decomposition of 4/61,388,209 start with 1/15,347,061? The prime factors of the two denominators generate every unit modulo 35. But the factor 3 occurs only twice, leaving one exponent out of reach. This first denominator fails. Another one works.</p>
             <div class="formula"><span>15,347,061 = 3² × 29 × 127 × 463</span></div>
             <p>The note gives a criterion for this obstruction and two intervals of exponents for constructing solutions using powers of two. Lean verifies selected exponent and divisor calculations.</p>
-            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/papers/row-obstructions.md" target="_blank" rel="noopener noreferrer">Proof and examples</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/lean/README.md" target="_blank" rel="noopener noreferrer">Lean statements</a></div>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/papers/row-obstructions.md" target="_blank" rel="noopener noreferrer">Proof and examples</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/lean/README.md" target="_blank" rel="noopener noreferrer">Lean statements</a></div>
           </div>
         </details>
         <details class="entry" id="signed-sums">
@@ -503,7 +503,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
             <p>Take <var>n</var> nonzero entries in a finite noncyclic abelian group. Form all sums by using each entry once, with a plus sign, a minus sign or neither. Suppose no nonzero translation preserves those sums.</p>
             <div class="formula"><span>Group order ≤ 4<var>n</var> + 2</span><span>Exactly one point missing</span></div>
             <p>We classify the three possible configurations. For groups with a ternary odd part, we also count the missing points and determine the full stabilizer when the distinguished target is absent. A row modulo 63 shows how the wrong quotient can suggest a solution that does not exist. Lean checks the growth and parity lemmas.</p>
-            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/papers/signed-sums.md" target="_blank" rel="noopener noreferrer">Proof and examples</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/computations/check_groups.py" target="_blank" rel="noopener noreferrer">Group checks</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/computations/check_rows.py" target="_blank" rel="noopener noreferrer">Row checks</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/lean/README.md" target="_blank" rel="noopener noreferrer">Lean statements</a></div>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/papers/signed-sums.md" target="_blank" rel="noopener noreferrer">Proof and examples</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/computations/check_groups.py" target="_blank" rel="noopener noreferrer">Group checks</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/computations/check_rows.py" target="_blank" rel="noopener noreferrer">Row checks</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/lean/README.md" target="_blank" rel="noopener noreferrer">Lean statements</a></div>
           </div>
         </details>
         <details class="entry" id="descent">
@@ -512,7 +512,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
             <p>At <var>p</var> = 1201, there are eleven strictly ordered triples. The rational descent test admits both types with a prescribed greatest common divisor of 13. Yet no triple has all three entries divisible by 13.</p>
             <div class="formula"><span>4 / 1201 &nbsp;·&nbsp; 11 triples</span><span>52 / 1201 &nbsp;·&nbsp; 0 triples</span></div>
             <p>For specified local points we give a square-class test and a sign condition. A second note changes the numerator by a square, scales the original coordinates and chooses a new point at one prime. In specified progressions, the local tests can still pass even when the new fraction has no integral decomposition. Each family is tested separately.</p>
-            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/papers/rational-descent.md" target="_blank" rel="noopener noreferrer">Descent criterion</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/papers/one-place.md" target="_blank" rel="noopener noreferrer">One local replacement</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/computations/check_obstructions.py" target="_blank" rel="noopener noreferrer">Finite checks</a></div>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/papers/rational-descent.md" target="_blank" rel="noopener noreferrer">Descent criterion</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/papers/one-place.md" target="_blank" rel="noopener noreferrer">One local replacement</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/computations/check_obstructions.py" target="_blank" rel="noopener noreferrer">Finite checks</a></div>
           </div>
         </details>
         <details class="entry" id="three-tests">
@@ -520,7 +520,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
           <div class="detail">
             <p>Fix a finite list of formulas for two denominators, using the prime and the integer parts of fixed powers between zero and one. On many primes in every sufficiently large interval (<var>X</var>, 2<var>X</var>], these formulas fail together with two other searches, even though both types of solutions are plentiful.</p>
             <p>The other searches preserve a scaled partial sum from a small input or test the next multiple for each small starting index. The note specifies their ranges. An earlier Lean bound counts all possible source triples, including those with repeated denominators. The result leaves other searches and the general existence question open.</p>
-            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/papers/three-tests.md" target="_blank" rel="noopener noreferrer">Theorem and limits</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/lean/README.md" target="_blank" rel="noopener noreferrer">Counting input</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/REFERENCES.md" target="_blank" rel="noopener noreferrer">Sources</a></div>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/papers/three-tests.md" target="_blank" rel="noopener noreferrer">Theorem and limits</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/lean/README.md" target="_blank" rel="noopener noreferrer">Counting input</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/REFERENCES.md" target="_blank" rel="noopener noreferrer">Sources</a></div>
           </div>
         </details>
         <details class="entry" id="type-ii">
@@ -529,7 +529,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
             <p>For a prime <var>p</var>, a Type II solution has exactly two denominators divisible by <var>p</var>. When <var>p</var> = 1009, the triples (253, 88792, 2042216) and (253, 92828, 1021108) share their first denominator. Counting first denominators would miss a solution.</p>
             <div class="formula"><span>4/p = 1/x + 1/(pw) + 1/(pz)</span><span>0 &lt; x &lt; pw &lt; pz, &nbsp;p ∤ x</span></div>
             <p>Imposing strict order on a classical divisor parametrization gives a bijection. If <var>p</var> modulo 840 belongs to {1, 121, 169, 289, 361, 529}, every such triple satisfies 11<var>x</var> ≤ 3<var>p</var> + 9. Lean checks the bijection and the bound for a given triple. The note derives a finite divisor sum for the count, which may be zero.</p>
-            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/papers/type-ii.md" target="_blank" rel="noopener noreferrer">Proof</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/lean/README.md" target="_blank" rel="noopener noreferrer">Lean statements</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/REFERENCES.md" target="_blank" rel="noopener noreferrer">Earlier work</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/computations/type_ii.py" target="_blank" rel="noopener noreferrer">Enumeration code</a></div>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/papers/type-ii.md" target="_blank" rel="noopener noreferrer">Proof</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/lean/README.md" target="_blank" rel="noopener noreferrer">Lean statements</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/REFERENCES.md" target="_blank" rel="noopener noreferrer">Earlier work</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/computations/type_ii.py" target="_blank" rel="noopener noreferrer">Enumeration code</a></div>
           </div>
         </details>
         <details class="entry" id="witness">
@@ -538,7 +538,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
             <p>A small Type II modulus can coexist with arbitrarily large witness heights. For any prime <var>T</var> &gt; 23 with <var>T</var> ≡ 7 (mod 8), infinitely many primes <var>p</var> ≡ 1 (mod 840) have least quadratic nonresidue and least Type II modulus both equal to 23. Both short witness heights equal <var>T</var>.</p>
             <div class="formula"><span>h(p) = Q<sub>II</sub>(p) = 23</span><span>J(p) = Q<sub>3</sub>(p) = T</span></div>
             <p>Every prime in this construction has a solution. The written proof establishes the separation, and Lean verifies its final integer contradiction. A separate Lean proof converts a short witness into an ordered solution.</p>
-            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/papers/short-witnesses.md" target="_blank" rel="noopener noreferrer">Proof</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/STATUS.md" target="_blank" rel="noopener noreferrer">Verification scope</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/data/cf-rational-height-625.csv" target="_blank" rel="noopener noreferrer">625 examples</a></div>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/papers/short-witnesses.md" target="_blank" rel="noopener noreferrer">Proof</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/STATUS.md" target="_blank" rel="noopener noreferrer">Verification scope</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/data/cf-rational-height-625.csv" target="_blank" rel="noopener noreferrer">625 examples</a></div>
           </div>
         </details>
         <details class="entry" id="prime">
@@ -548,11 +548,11 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
             <p>Extending the range of the second denominator gives 282 solutions across 44 first denominators already tried. Two more solutions lie beyond the original range of first denominators. These 182 Type I and 102 Type II triples give a lower bound on the count. The test concerns this search procedure alone.</p>
             <p>Run the verifier from the research repository root with Python 3.12.</p>
             <pre><code>python -B computations/prime_window.py</code></pre>
-            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/computations/prime-window.md" target="_blank" rel="noopener noreferrer">Construction and sources</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/computations/prime_window.py" target="_blank" rel="noopener noreferrer">Verifier</a></div>
+            <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/computations/prime-window.md" target="_blank" rel="noopener noreferrer">Construction and sources</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/computations/prime_window.py" target="_blank" rel="noopener noreferrer">Verifier</a></div>
           </div>
         </details>
       </div>
-      <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/FRONTIER.md" target="_blank" rel="noopener noreferrer">Open questions</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/STATUS.md" target="_blank" rel="noopener noreferrer">Evidence and scope</a></div>
+      <div class="reading"><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/FRONTIER.md" target="_blank" rel="noopener noreferrer">Open questions</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/STATUS.md" target="_blank" rel="noopener noreferrer">Evidence and scope</a></div>
     </section>
     <section id="review">
       <h2>Verification and citation</h2>
@@ -568,8 +568,8 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
           <a href="https://github.com/Arksine06/erdos-301/blob/v0.1.0/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
         </div>
         <div><dt>Erdős–Straus</dt>
-          <dd><a href="https://github.com/Arksine06/erdos-straus/tree/v0.4.0" target="_blank" rel="noopener noreferrer">Research notes v0.4.0</a>
-          <a href="https://github.com/Arksine06/erdos-straus-lean/tree/v0.4.0" target="_blank" rel="noopener noreferrer">Lean companion v0.4.0</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.0/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
+          <dd><a href="https://github.com/Arksine06/erdos-straus/tree/v0.4.1" target="_blank" rel="noopener noreferrer">Research notes v0.4.1</a>
+          <a href="https://github.com/Arksine06/erdos-straus-lean/tree/v0.4.1" target="_blank" rel="noopener noreferrer">Lean companion v0.4.1</a><a href="https://github.com/Arksine06/erdos-straus/blob/v0.4.1/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
         </div>
       </dl>
       <p class="fine">Arksine used OpenAI Codex for research, writing and verification. These notes have not undergone formal peer review. We make no claim of priority. Please cite the note and revision you use, along with the original sources for earlier results.</p>
@@ -577,7 +577,7 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
   </article>
 </div>
 </main>
-<footer><div class="frame foot"><span>Arksine · Updated December 29, 2026</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="frame foot"><span>Arksine · Updated December 30, 2026</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
