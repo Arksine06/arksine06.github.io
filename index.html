@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Mathematical notes by Arksine on sumset growth, unit fractions in Erdős problem 301 and the Erdős–Straus problem, with Lean proofs and reproducible computations.">
+<meta name="description" content="An AI-generated candidate proof for Erdős #301, open for review. Explore the proposed density limit, the scope of the Lean proofs and Arksine’s other mathematical notes.">
 <title>Arksine — Research Notes</title>
 <script>
 try {
@@ -240,6 +240,44 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
  .latest-notes{margin-top:16px;padding-top:20px}
 }
 @media print{.latest-grid,.latest-paper{display:block}.latest-paper,.latest-notes{margin-top:16px;break-inside:avoid}}
+.hero301 h1 .problem{display:block;color:var(--blue)}
+.hero301 h1{font-size:clamp(36px,4.46vw,59px)}
+.hero301 .topics{font-size:15px;color:var(--muted);font-weight:560;gap:8px}
+.hero301 .topics:before{content:"";width:8px;height:8px;background:var(--blue);border-radius:100%}
+.hero301 .lead{max-width:27em}
+.hero301 .action{gap:12px 21px}
+.hero301 .metadata a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+#fraction-wheel{display:block;position:relative;width:100%;max-height:314px;margin:auto;overflow:visible}
+#wheel-labels{font:600 23px var(--math);fill:var(--ink);text-anchor:middle}
+.wheel-denom{font:500 41px var(--math);text-anchor:middle;fill:var(--ink)}
+.wheel-seg{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.wheel-seg .seg button{min-width:92px;padding:8px 13px}
+.wheel-note{font-size:14px;line-height:1.45;color:var(--muted);text-align:center;margin:10px auto 0;text-wrap:balance}
+#wheel-eq{font:500 19px var(--math);text-align:center;white-space:nowrap;color:var(--ink);font-variant-numeric:lining-nums}
+#unit-fractions h3{margin:29px 0 6px}
+#unit-fractions .metadata{margin:-4px 0 16px}
+#mmt .illustration{max-width:545px;margin:28px auto 0}
+#mmt .illustration p{margin-bottom:0}
+@media(min-width:791px) and (max-width:1040px){
+ .hero301 h1{font-size:4.36vw}
+ .hero301 .action{font-size:15px;column-gap:16px}
+ .hero301 .primary{padding-inline:16px}
+}
+@media(max-width:790px){
+ .hero301 h1{font-size:clamp(33px,9.5vw,52px)}
+ .hero301 .topics{font-size:14px}
+ .hero301 .lead{max-width:none}
+}
+@media(max-width:510px){
+ .wheel-seg{gap:9px}.wheel-note{font-size:13px;margin-top:7px}
+ .hero301 .action{margin:21px 0 16px;font-size:15px;column-gap:15px}
+ .hero301 .primary{padding-inline:15px}
+}
+@media(max-width:375px){
+ .hero301 .action{font-size:14px;column-gap:13px}
+ .hero301 .primary{padding-inline:12px}
+ .hero301 .metadata{font-size:12px}
+}
 </style>
 </head>
 <body id="top">
@@ -278,17 +316,104 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
   </div>
 </header>
 <main>
-<section class="frame hero" id="featured" aria-labelledby="title">
+<section class="frame hero hero301" id="featured" aria-labelledby="title">
   <div class="intro">
-    <div class="topics"><svg class="icon" aria-hidden="true"><use href="#stack"/></svg>Additive combinatorics</div>
-    <h1 id="title">A fractional cover<br>bound for sumsets</h1>
-    <p class="lead">We prove Conjecture 3.8 of Madiman, Marcus and Tetali. In our four-summand example, a fractional cover improves the best grouped-layer bound from 148.81 to 133.93.</p>
+    <div class="topics">Unit fractions · Open for review</div>
+    <h1 id="title"><span class="problem">Erdős #301</span>A candidate proof</h1>
+    <p class="lead">How many integers can we keep if no reciprocal is a sum of other distinct reciprocals? This AI-generated manuscript proposes a proof that the maximum proportion converges.</p>
     <div class="action">
-      <a class="primary" href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/note.pdf" target="_blank" rel="noopener noreferrer">Read the paper<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="primary" href="https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/README.md" target="_blank" rel="noopener noreferrer">Read the proof<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
+      <a class="textlink" href="#unit-fractions">What’s verified <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="metadata"><time datetime="2026-12-30">December 30, 2026</time><i></i><a href="https://github.com/Arksine06/erdos-301/releases/tag/v0.2.0-rc.1" target="_blank" rel="noopener noreferrer">Pre-release v0.2.0-rc.1</a></div>
+  </div>
+  <figure class="illustration" aria-label="Two ways to write one sixth as a sum of distinct unit fractions">
+    <div class="canvas">
+      <svg id="fraction-wheel" viewBox="0 0 448 284" aria-hidden="true">
+        <defs>
+          <linearGradient id="shareA" x1="0" x2="1" y1="1" y2="0">
+            <stop stop-color="#1264df"/><stop offset="1" stop-color="#26bdff"/>
+          </linearGradient>
+          <linearGradient id="shareB" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#5058ea"/><stop offset="1" stop-color="#b45bea"/>
+          </linearGradient>
+          <linearGradient id="shareC" x1="0" x2="1" y1="0" y2="1">
+            <stop stop-color="#23b5b8"/><stop offset="1" stop-color="#05cd95"/>
+          </linearGradient>
+        </defs>
+        <circle cx="224" cy="141" r="129" stroke="var(--grid)" fill="none"/>
+        <circle cx="224" cy="141" r="93" stroke="var(--grid)" stroke-width="41" fill="none"/>
+        <g id="wheel-slices"></g>
+        <g class="wheel-denom"><text x="224" y="129">1</text><path d="M199 141H249" stroke="var(--ink)" stroke-width="1.7"/><text x="224" y="182">6</text></g>
+        <g id="wheel-labels"></g>
+      </svg>
+    </div>
+    <figcaption class="figbody">
+      <div class="wheel-seg">
+        <div class="seg" role="group" aria-label="Number of summands">
+          <button type="button" id="split-two" aria-pressed="false">2 terms</button>
+          <button type="button" id="split-three" aria-pressed="true">3 terms</button>
+        </div>
+        <output id="wheel-eq" aria-live="polite">1/6 = 1/14 + 1/35 + 1/15</output>
+      </div>
+      <p class="wheel-note">Each of the 35 segments represents 1/210. Together they make 1/6.</p>
+    </figcaption>
+  </figure>
+</section>
+<section class="frame latest" id="recent" aria-labelledby="recent-title">
+  <div class="latest-head">
+    <h2 id="recent-title">Recent papers and notes</h2>
+    <p class="fine">AI agents developed the arguments and wrote the manuscripts and Lean proofs.</p>
+  </div>
+  <div class="latest-grid">
+    <div class="latest-paper">
+      <h3>A parity law for Lev’s covering threshold</h3>
+      <p>One progression must give both expansion and covering. For zero-sum-free sequences of length <var>n</var> and fixed integer <var>C</var> ≥ 2, the subsum cutoff is within a constant of <var>Cn</var> for odd <var>C</var> and <span class="notation"><var>Cn</var> − <var>C</var>√(2<var>n</var>)</span> for even <var>C</var>.</p>
+      <div class="reading"><a href="https://github.com/Arksine06/lev-covering-threshold/blob/aa0c85259725510c302a73f8999b23468accece2/output/pdf/lev-covering-threshold.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for A parity law for Lev’s covering threshold">PDF</a><a href="https://github.com/Arksine06/lev-covering-threshold/blob/aa0c85259725510c302a73f8999b23468accece2/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for A parity law for Lev’s covering threshold">Lean guide</a><a href="https://github.com/Arksine06/lev-covering-threshold/tree/aa0c85259725510c302a73f8999b23468accece2" target="_blank" rel="noopener noreferrer" aria-label="Repository for A parity law for Lev’s covering threshold">Repository</a></div>
+    </div>
+    <div class="latest-paper">
+      <h3>Exceptional primes for three unit fractions</h3>
+      <p>For every sufficiently large numerator <var>k</var>, we find an interval <span class="notation">(<var>X</var>, 2<var>X</var>]</span> in which at least 99% of primes <var>p</var> give fractions <var>k</var>/<var>p</var> that cannot be written as sums of three positive unit fractions. Any fixed proportion below one works.</p>
+      <div class="reading"><a href="https://github.com/Arksine06/exceptional-primes/blob/7528470fdf3d8c627037c49be017d91f5f1e7264/output/pdf/exceptional-primes.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for Exceptional primes for three unit fractions">PDF</a><a href="https://github.com/Arksine06/exceptional-primes/blob/7528470fdf3d8c627037c49be017d91f5f1e7264/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for Exceptional primes for three unit fractions">Lean guide</a><a href="https://github.com/Arksine06/exceptional-primes/tree/7528470fdf3d8c627037c49be017d91f5f1e7264" target="_blank" rel="noopener noreferrer" aria-label="Repository for Exceptional primes for three unit fractions">Repository</a></div>
+    </div>
+    <div class="latest-paper">
+      <h3>Equality in the restricted sumset bound</h3>
+      <p>In a finite abelian group, we classify all equality cases when the bound lies strictly below the least prime divisor of the group order. The list includes the known exceptional patterns modulo 11 and 17.</p>
+      <div class="reading"><a href="https://github.com/Arksine06/restricted-sumsets/blob/10633b0538255ebf640b5df2c7a0393db273dce3/output/pdf/restricted-sumsets.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for Equality in the restricted sumset bound">PDF</a><a href="https://github.com/Arksine06/restricted-sumsets/blob/10633b0538255ebf640b5df2c7a0393db273dce3/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for Equality in the restricted sumset bound">Lean guide</a><a href="https://github.com/Arksine06/restricted-sumsets/tree/10633b0538255ebf640b5df2c7a0393db273dce3" target="_blank" rel="noopener noreferrer" aria-label="Repository for Equality in the restricted sumset bound">Repository</a></div>
+    </div>
+  </div>
+  <div class="latest-grid latest-notes">
+    <div>
+      <h3>Four research notes</h3>
+      <p>The guide identifies the hypotheses behind each result, including the analytic input for growing search ranges.</p>
+      <div class="reading"><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for the four notes">Lean guide</a><a href="https://github.com/Arksine06/math-research-notes/tree/d42ffb5053d335b98188a65218cac37d7e0a2aed" target="_blank" rel="noopener noreferrer" aria-label="Repository for the four notes">Repository</a></div>
+    </div>
+    <ul class="latest-index">
+      <li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/signed-sums.md" target="_blank" rel="noopener noreferrer">Small subsum sets in noncyclic groups<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li><li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/joint-search.md" target="_blank" rel="noopener noreferrer">Three searches can miss the same prime<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li><li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/rational-descent.md" target="_blank" rel="noopener noreferrer">A projection test over the rationals<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li><li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/one-place.md" target="_blank" rel="noopener noreferrer">Changing a first row at one prime<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+<div class="frame doc" id="catalogue">
+  <aside>
+    <nav id="onpage" aria-label="On this page">
+      <strong>On this page</strong>
+      <a href="#mmt" class="anchor" aria-current="location">Sumset inequality</a>
+      <a href="#lab" class="anchor">Comparing bounds</a>
+      <a href="#unit-fractions" class="anchor">Unit fractions</a>
+      <a href="#erdos" class="anchor">Erdős–Straus</a>
+      <a href="#review" class="anchor">Verification and citation</a>
+    </nav>
+  </aside>
+  <article>
+    <section id="mmt">
+      <h2>A fractional cover bound for sumsets</h2>
+    <p class="mmt-lead">Our note proves Conjecture 3.8 of Madiman, Marcus and Tetali. In our four-summand example, a fractional cover improves the best grouped-layer bound from 148.81 to 133.93.</p>
+    <div class="action">
+      <a class="primary" href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/note.pdf" target="_blank" rel="noopener noreferrer">Read the sumset paper<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
       <a class="textlink" href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/lean/README.md" target="_blank" rel="noopener noreferrer">View Lean proofs<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a>
     </div>
     <div class="metadata"><time datetime="2026-12-19">December 19, 2026</time><i></i>5 pages<i></i>v1.0.0</div>
-  </div>
+
   <figure class="illustration" aria-label="Compare covers of four summands">
     <div class="canvas">
       <svg id="model" viewBox="0 0 464 326" role="img" aria-labelledby="alt">
@@ -349,54 +474,6 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
       <p id="legend"><span id="blocks"><b>Pairs 12, 13, 14</b> each carry ⅓. <b class="violet">Triple 234</b> carries ⅔.</span><span id="all" hidden>The full block <b>1234</b> has weight 1.</span></p>
     </figcaption>
   </figure>
-</section>
-<section class="frame latest" id="recent" aria-labelledby="recent-title">
-  <div class="latest-head">
-    <h2 id="recent-title">Recent papers and notes</h2>
-    <p class="fine">AI agents developed the arguments and wrote the manuscripts and Lean proofs.</p>
-  </div>
-  <div class="latest-grid">
-    <div class="latest-paper">
-      <h3>A parity law for Lev’s covering threshold</h3>
-      <p>One progression must give both expansion and covering. For zero-sum-free sequences of length <var>n</var> and fixed integer <var>C</var> ≥ 2, the subsum cutoff is within a constant of <var>Cn</var> for odd <var>C</var> and <span class="notation"><var>Cn</var> − <var>C</var>√(2<var>n</var>)</span> for even <var>C</var>.</p>
-      <div class="reading"><a href="https://github.com/Arksine06/lev-covering-threshold/blob/aa0c85259725510c302a73f8999b23468accece2/output/pdf/lev-covering-threshold.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for A parity law for Lev’s covering threshold">PDF</a><a href="https://github.com/Arksine06/lev-covering-threshold/blob/aa0c85259725510c302a73f8999b23468accece2/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for A parity law for Lev’s covering threshold">Lean guide</a><a href="https://github.com/Arksine06/lev-covering-threshold/tree/aa0c85259725510c302a73f8999b23468accece2" target="_blank" rel="noopener noreferrer" aria-label="Repository for A parity law for Lev’s covering threshold">Repository</a></div>
-    </div>
-    <div class="latest-paper">
-      <h3>Exceptional primes for three unit fractions</h3>
-      <p>For every sufficiently large numerator <var>k</var>, we find an interval <span class="notation">(<var>X</var>, 2<var>X</var>]</span> in which at least 99% of primes <var>p</var> give fractions <var>k</var>/<var>p</var> that cannot be written as sums of three positive unit fractions. Any fixed proportion below one works.</p>
-      <div class="reading"><a href="https://github.com/Arksine06/exceptional-primes/blob/7528470fdf3d8c627037c49be017d91f5f1e7264/output/pdf/exceptional-primes.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for Exceptional primes for three unit fractions">PDF</a><a href="https://github.com/Arksine06/exceptional-primes/blob/7528470fdf3d8c627037c49be017d91f5f1e7264/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for Exceptional primes for three unit fractions">Lean guide</a><a href="https://github.com/Arksine06/exceptional-primes/tree/7528470fdf3d8c627037c49be017d91f5f1e7264" target="_blank" rel="noopener noreferrer" aria-label="Repository for Exceptional primes for three unit fractions">Repository</a></div>
-    </div>
-    <div class="latest-paper">
-      <h3>Equality in the restricted sumset bound</h3>
-      <p>In a finite abelian group, we classify all equality cases when the bound lies strictly below the least prime divisor of the group order. The list includes the known exceptional patterns modulo 11 and 17.</p>
-      <div class="reading"><a href="https://github.com/Arksine06/restricted-sumsets/blob/10633b0538255ebf640b5df2c7a0393db273dce3/output/pdf/restricted-sumsets.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF for Equality in the restricted sumset bound">PDF</a><a href="https://github.com/Arksine06/restricted-sumsets/blob/10633b0538255ebf640b5df2c7a0393db273dce3/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for Equality in the restricted sumset bound">Lean guide</a><a href="https://github.com/Arksine06/restricted-sumsets/tree/10633b0538255ebf640b5df2c7a0393db273dce3" target="_blank" rel="noopener noreferrer" aria-label="Repository for Equality in the restricted sumset bound">Repository</a></div>
-    </div>
-  </div>
-  <div class="latest-grid latest-notes">
-    <div>
-      <h3>Four research notes</h3>
-      <p>The guide identifies the hypotheses behind each result, including the analytic input for growing search ranges.</p>
-      <div class="reading"><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/PROOF-GUIDE.md" target="_blank" rel="noopener noreferrer" aria-label="Lean guide for the four notes">Lean guide</a><a href="https://github.com/Arksine06/math-research-notes/tree/d42ffb5053d335b98188a65218cac37d7e0a2aed" target="_blank" rel="noopener noreferrer" aria-label="Repository for the four notes">Repository</a></div>
-    </div>
-    <ul class="latest-index">
-      <li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/signed-sums.md" target="_blank" rel="noopener noreferrer">Small subsum sets in noncyclic groups<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li><li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/joint-search.md" target="_blank" rel="noopener noreferrer">Three searches can miss the same prime<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li><li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/rational-descent.md" target="_blank" rel="noopener noreferrer">A projection test over the rationals<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li><li><a href="https://github.com/Arksine06/math-research-notes/blob/d42ffb5053d335b98188a65218cac37d7e0a2aed/notes/one-place.md" target="_blank" rel="noopener noreferrer">Changing a first row at one prime<svg class="icon arrow" aria-hidden="true"><use href="#external"/></svg></a></li>
-    </ul>
-  </div>
-</section>
-<div class="frame doc" id="catalogue">
-  <aside>
-    <nav id="onpage" aria-label="On this page">
-      <strong>On this page</strong>
-      <a href="#mmt" class="anchor" aria-current="location">Sumset inequality</a>
-      <a href="#lab" class="anchor">Comparing bounds</a>
-      <a href="#unit-fractions" class="anchor">Unit fractions</a>
-      <a href="#erdos" class="anchor">Erdős–Straus</a>
-      <a href="#review" class="anchor">Verification and citation</a>
-    </nav>
-  </aside>
-  <article>
-    <section id="mmt">
-      <h2>The sumset inequality</h2>
       <p>How much can a set grow when we add several other sets to it? A fractional cover lets us use information about smaller sums, even when their groups of summands overlap.</p>
       <p>Let <var>A</var> and <var>B</var>₁, …, <var>B</var>ₖ be finite nonempty subsets of an abelian group. Write <span class="notation"><var>K</var> = {1, …, <var>k</var>}</span> and <span class="notation"><var>B</var><sub>I</sub> = ∑<sub>i ∈ I</sub> <var>B</var><sub>i</sub></span>. Assign a nonnegative weight λ<sub>I</sub> to each nonempty block <span class="notation"><var>I</var> ⊆ <var>K</var></span> so that <span class="notation">∑<sub>I ∋ i</sub> λ<sub>I</sub> ≥ 1</span> for every index <var>i</var>. Then</p>
       <div class="formula">
@@ -447,9 +524,27 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
       </div>
     </section>
     <section id="unit-fractions">
-      <h2>How many unit fractions can we keep?</h2>
-      <p>Choose a set of integers from 1 to <var>N</var>. No member’s reciprocal may equal the sum of the reciprocals of two or more distinct members. In <a href="https://www.erdosproblems.com/301" target="_blank" rel="noopener noreferrer">Erdős problem 301</a>, <span class="notation"><var>f</var>(<var>N</var>)</span> is the largest possible size of such a set.</p>
-      <p>Assuming the <a href="https://github.com/1337isnot1337/solved-conjectures/blob/43c68bf241d34a130975e3b04fb53048053a3d6a/results/erdos-301-density/transfer/sampling.md#L7-L28" target="_blank" rel="noopener noreferrer">four-position case of the sampling lemma</a> by OpenAI Codex and <a href="https://itsdavis.com/" target="_blank" rel="noopener noreferrer">Cinna Davis</a>, the note gives the upper bound</p>
+      <h2>Erdős #301 and the limiting density</h2>
+      <div class="metadata">Candidate proof<i></i>Independent verification pending</div>
+      <p>Choose integers between 1 and <var>N</var>. No member’s reciprocal may equal the sum of the reciprocals of two or more other distinct members. In <a href="https://www.erdosproblems.com/301" target="_blank" rel="noopener noreferrer">Erdős problem 301</a>, <span class="notation"><var>f</var>(<var>N</var>)</span> is the largest size of such a set.</p>
+      <p><a href="https://github.com/1337isnot1337/solved-conjectures/blob/43c68bf241d34a130975e3b04fb53048053a3d6a/results/erdos-301-density/proof.md" target="_blank" rel="noopener noreferrer">OpenAI Codex and Cinna Davis</a> identified the upper limit of this proportion with a constant <span class="notation"><var>C</var><sub>∗</sub></span> obtained from finite bounds. The candidate proof proposes a matching lower bound for <strong>every sufficiently large integer</strong>. Together they would give</p>
+      <div class="formula">
+        <math display="block" aria-label="Proposed limit of f of N divided by N as N tends to infinity equals C star.">
+          <munder><mo>lim</mo><mrow><mi>N</mi><mo>→</mo><mo>∞</mo></mrow></munder>
+          <mfrac><mrow><mi>f</mi><mo>(</mo><mi>N</mi><mo>)</mo></mrow><mi>N</mi></mfrac>
+          <mo>=</mo><msub><mi>C</mi><mo>∗</mo></msub>
+        </math>
+      </div>
+      <p><strong>What has been checked?</strong> The public Lean files verify selected steps. Their limit theorem assumes the required upper and lower certificates exist at every precision. The full proof still awaits independent verification.</p>
+      <p class="fine">Arksine initiated the project and authorized release. OpenAI Codex agents developed the argument, wrote the manuscript and software, and performed the internal checks. Arksine has not independently verified the proof.</p>
+      <div class="reading">
+        <a href="https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/book/README.md" target="_blank" rel="noopener noreferrer">Full manuscript</a>
+        <a href="https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/notes/README.md" target="_blank" rel="noopener noreferrer">Technical supplements</a>
+        <a href="https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/REVIEW.md" target="_blank" rel="noopener noreferrer">Review and corrections</a>
+        <a href="https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/candidate/lean/README.md" target="_blank" rel="noopener noreferrer">Lean coverage</a>
+      </div>
+      <h3>Earlier conditional upper bound</h3>
+      <p>Assuming the <a href="https://github.com/1337isnot1337/solved-conjectures/blob/43c68bf241d34a130975e3b04fb53048053a3d6a/results/erdos-301-density/transfer/sampling.md#L7-L28" target="_blank" rel="noopener noreferrer">four-position case of the sampling lemma</a> by OpenAI Codex and <a href="https://itsdavis.com/" target="_blank" rel="noopener noreferrer">Cinna Davis</a>, the earlier note gives the upper bound</p>
       <div class="formula">
         <math display="block" aria-label="The limit superior of f of N divided by N as N tends to infinity is less than 0.649517.">
           <munder><mo>lim sup</mo><mrow><mi>N</mi><mo>→</mo><mo>∞</mo></mrow></munder>
@@ -457,10 +552,10 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
           <mo>&lt;</mo><mn>0.649517</mn>
         </math>
       </div>
-      <p><strong>The number of terms matters.</strong> Start with <span class="notation">1/6 = 1/10 + 1/15</span>. Replacing 1/10 by <span class="notation">1/14 + 1/35</span> gives a forbidden sum of three terms, even if we left 10 out of the set. The proof uses this substitution principle while keeping all denominators distinct. Whether <span class="notation"><var>f</var>(<var>N</var>)/<var>N</var></span> converges remains open here.</p>
+      <p><strong>The number of terms matters.</strong> Start with <span class="notation">1/6 = 1/10 + 1/15</span>. Replacing 1/10 by <span class="notation">1/14 + 1/35</span> gives a forbidden sum of three terms, even if we left 10 out of the set. The proof uses this substitution principle while keeping all denominators distinct.</p>
       <p class="fine">Two separate Python programs check the rational certificate using only the standard library. Lean checks the discrete substitution step. The sampling and limit arguments remain on paper.</p>
       <div class="reading">
-        <a href="https://github.com/Arksine06/erdos-301/blob/v0.1.0/proof.md" target="_blank" rel="noopener noreferrer">Read the proof</a>
+        <a href="https://github.com/Arksine06/erdos-301/blob/v0.1.0/proof.md" target="_blank" rel="noopener noreferrer">Earlier proof</a>
         <a href="https://github.com/Arksine06/erdos-301/tree/v0.1.0/certificate" target="_blank" rel="noopener noreferrer">Certificate and checks</a>
       </div>
     </section>
@@ -563,9 +658,11 @@ footer{background:var(--soft);font-size:14px;color:var(--muted)}
           <a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/lean/README.md" target="_blank" rel="noopener noreferrer">Lean proof guide</a><a href="https://github.com/Arksine06/mmt-fractional-cover/blob/10b84ed04376ad76ab0f6cf6bc9723fad1ffc858/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
         </div>
         <div><dt>Unit fractions</dt>
-          <dd><a href="https://github.com/Arksine06/erdos-301/tree/v0.1.0" target="_blank" rel="noopener noreferrer">Erdős 301 v0.1.0</a>
+          <dd><a href="https://github.com/Arksine06/erdos-301/releases/tag/v0.2.0-rc.1" target="_blank" rel="noopener noreferrer">Candidate v0.2.0-rc.1</a>
+          <a href="https://github.com/Arksine06/erdos-301/blob/v0.2.0-rc.1/CITATION.cff" target="_blank" rel="noopener noreferrer">Candidate citation</a>
+          <a href="https://github.com/Arksine06/erdos-301/tree/v0.1.0" target="_blank" rel="noopener noreferrer">Upper bound v0.1.0</a>
           <a href="https://github.com/Arksine06/erdos-301/tree/v0.1.0/lean" target="_blank" rel="noopener noreferrer">Lean substitution proof</a>
-          <a href="https://github.com/Arksine06/erdos-301/blob/v0.1.0/CITATION.cff" target="_blank" rel="noopener noreferrer">Citation metadata</a></dd>
+          <a href="https://github.com/Arksine06/erdos-301/blob/v0.1.0/CITATION.cff" target="_blank" rel="noopener noreferrer">Upper bound citation</a></dd>
         </div>
         <div><dt>Erdős–Straus</dt>
           <dd><a href="https://github.com/Arksine06/erdos-straus/tree/v0.4.1" target="_blank" rel="noopener noreferrer">Research notes v0.4.1</a>
@@ -639,6 +736,39 @@ function draw(parent,tag,attributes){
   for(const [key,value] of Object.entries(attributes)) item.setAttribute(key,value);
   $(parent).append(item);
 }
+// With denominator 210, one sixth is exactly 35 equal pieces.
+function fractionWheel(three) {
+  const parts=three ? [[14,'shareA'],[35,'shareC'],[15,'shareB']] : [[10,'shareA'],[15,'shareB']];
+  $('split-two').setAttribute('aria-pressed',String(!three));
+  $('split-three').setAttribute('aria-pressed',String(three));
+  $('wheel-eq').textContent='1/6 = '+parts.map(([d])=>'1/'+d).join(' + ');
+  $('wheel-slices').replaceChildren();
+  $('wheel-labels').replaceChildren();
+  const point=(unit,radius)=>{
+    const a=2*Math.PI*unit/35-Math.PI/2;
+    return [224+radius*Math.cos(a),141+radius*Math.sin(a)];
+  };
+  let offset=0;
+  for(const [d,color] of parts){
+    const n=210/d;
+    for(let j=0;j<n;j++){
+      const a=offset+j+(j===0?.115:.028), b=offset+j+1-(j===n-1?.115:.028);
+      const arc='M'+point(a,115)+'A115 115 0 0 1 '+point(b,115)+' L'+point(b,71)+'A71 71 0 0 0 '+point(a,71)+' Z';
+      draw('wheel-slices','path',{d:arc,fill:'url(#'+color+')'});
+    }
+    const mid=offset+n/2, right=mid<17.5||d===35;
+    const [x,y]=point(mid,118), [bx,by]=point(mid,130);
+    const tx=right?392:56;
+    draw('wheel-labels','path',{d:'M'+x+','+y+' L'+bx+','+by+' H'+(tx+(right?-31:31)),stroke:'var(--muted)','stroke-width':1.1,opacity:.8,fill:'none'});
+    draw('wheel-labels','circle',{cx:x,cy:y,r:2.7,fill:'var(--ink)'});
+    draw('wheel-labels','text',{x:tx,y:by+7});
+    $('wheel-labels').lastElementChild.textContent='1/'+d;
+    offset+=n;
+  }
+}
+$('split-two').onclick=()=>fractionWheel(false);
+$('split-three').onclick=()=>fractionWheel(true);
+fractionWheel(true);
 for(let i=0;i<=16;i++){
   draw('circles','circle',{cx:232,cy:163,r:95+i*50/16,'stroke-width':i%16===0?1.65:1.05,opacity:i%16===0?1:.64});
 }
